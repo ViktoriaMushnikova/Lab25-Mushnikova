@@ -176,7 +176,7 @@
 //     Console.WriteLine("Не удалось прочитать целое число");
 // }
 
-int count = ReadCount();
+int count = ReadIntInRange("Сколько результатов сохранить (0–10): ", 0, 10);
 List<int> scores = new List<int>();
 int errors = 0;
 while (scores.Count < count)
@@ -259,4 +259,21 @@ int SumScores(List<int> scores)
         total += scores[i];
     }
     return total;
+}
+int ReadIntInRange(string prompt, int min, int max)
+{
+    if (min > max)
+    {
+        throw new ArgumentException("минимальное значение не может быть больше максимального");
+    }
+    while (true)
+    {
+        Console.Write(prompt);
+        string input = Console.ReadLine() ?? "";
+        if (int.TryParse(input, out int value) && value >= min && value <= max)
+        {
+            return value;
+        }
+        Console.WriteLine($"Введите целое число от {min} до {max}");
+    }
 }
